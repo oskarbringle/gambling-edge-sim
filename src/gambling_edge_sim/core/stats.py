@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import Iterable
-import math
+
 
 @dataclass(frozen=True)
 class Summary:
@@ -27,12 +27,14 @@ class Summary:
             f"EV per bet: {self.ev_per_bet:.4f}\n"
         )
 
+
 def _median(sorted_vals: list[float]) -> float:
     n = len(sorted_vals)
     mid = n // 2
     if n % 2 == 1:
         return sorted_vals[mid]
     return 0.5 * (sorted_vals[mid - 1] + sorted_vals[mid])
+
 
 def summarize_endings(
     endings: Iterable[float],
@@ -48,7 +50,7 @@ def summarize_endings(
     mean_end = sum(svals) / n
     median_end = _median(svals)
     p_profit = sum(1 for x in svals if x > starting_bankroll) / n
-    p_ruin = sum(1 for x in svals if x <= 0.0 ) / n
+    p_ruin = sum(1 for x in svals if x <= 0.0) / n
 
     return Summary(
         runs=n,
@@ -60,6 +62,3 @@ def summarize_endings(
         win_prob_per_bet=win_prob_per_bet,
         ev_per_bet=ev_per_bet,
     )
-    
-
-    
