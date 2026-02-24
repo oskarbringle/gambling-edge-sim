@@ -12,15 +12,19 @@ class Summary:
     median_end: float
     p_profit: float
     p_ruin: float
+    win_prob_per_bet: float
+    ev_per_bet: float
 
     def __str__(self) -> str:
         return (
             f"Runs: {self.runs}\n"
-            f"Starting bankroll: {self.start}\n"
-            f"Mean ending bankroll: {self.mean_end}\n"
-            f"Median ending bankroll: {self.median_end}\n"
-            f"P(profit): {self.p_profit}\n"
-            f"P(ruin): {self.p_ruin}\n"
+            f"Starting bankroll: {self.start:.2f}\n"
+            f"Mean ending bankroll: {self.mean_end:.2f}\n"
+            f"Median ending bankroll: {self.median_end:.2f}\n"
+            f"P(profit): {self.p_profit:.4f}\n"
+            f"P(ruin): {self.p_ruin:.4f}\n"
+            f"Win prob per bet: {self.win_prob_per_bet:.4f}\n"
+            f"EV per bet: {self.ev_per_bet:.4f}\n"
         )
 
 def _median(sorted_vals: list[float]) -> float:
@@ -30,8 +34,12 @@ def _median(sorted_vals: list[float]) -> float:
         return sorted_vals[mid]
     return 0.5 * (sorted_vals[mid - 1] + sorted_vals[mid])
 
-def summarize_endings(endings: Iterable[float], starting_bankroll: float) -> Summary:
-    # vals is just our ending money in a iterable float
+def summarize_endings(
+    endings: Iterable[float],
+    starting_bankroll: float,
+    win_prob_per_bet: float,
+    ev_per_bet: float,
+) -> Summary:
     vals = list(endings)
     if not vals:
         raise ValueError("No endings to summarize")
@@ -48,7 +56,9 @@ def summarize_endings(endings: Iterable[float], starting_bankroll: float) -> Sum
         mean_end=mean_end,
         median_end=median_end,
         p_profit=p_profit,
-        p_ruin=p_ruin
+        p_ruin=p_ruin,
+        win_prob_per_bet=win_prob_per_bet,
+        ev_per_bet=ev_per_bet,
     )
     
 

@@ -39,6 +39,9 @@ def expected_value_per_bet(bet: float, legs: int, p: float, mult: float | None) 
     loss_if_lose = -bet
     return win_prob * profit_if_win + (1.0 - win_prob) * loss_if_lose
 
+def win_probability_per_bet(legs: int, p: float) -> float:
+    return p**legs
+
 def simulate_one_bet(rng: random.Random, bet: float, legs: int, p: float, mult: float) -> float:
     win_all = True
     for _ in range(legs):
@@ -54,7 +57,7 @@ def simulate_one_session(cfg: PrizePicksConfig, rng: random.Random) -> float:
     bankroll = cfg.starting_bankroll
     for _ in range(cfg.plays):
         if bankroll < cfg.bet_size:
-            return 0.0
+            return bankroll
         bankroll += simulate_one_bet(rng, cfg.bet_size, cfg.legs, cfg.p, mult)
     
     return bankroll
