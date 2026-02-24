@@ -38,6 +38,7 @@ def payout_multiplier(legs: int, multiplier_override: float | None) -> float:
 
 def expected_value_per_bet(bet: float, legs: int, p: float, mult: float | None) -> float:
     win_prob = p**legs
+    mult = payout_multiplier(legs, mult)
     profit_if_win = bet * (mult - 1.0)
     loss_if_lose = -bet
     return win_prob * profit_if_win + (1.0 - win_prob) * loss_if_lose
