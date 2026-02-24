@@ -7,7 +7,7 @@ from gambling_edge_sim.games.prizepicks import (
 
 
 def test_ev_matches_simulation_roughly() -> None:
-    # This is a very rough test to check that the expected value per bet 
+    # This is a very rough test to check that the expected value per bet
     # roughly matches the simulation results.
     # It's not a precise test, but it should catch major discrepancies.
     cfg = PrizePicksConfig(
